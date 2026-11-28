@@ -8,9 +8,10 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#fbf3f2;--card:#fffdfb;--ink:#5c3e3a;--sub:#8a706b;--line:#ead6cc;--gold:#b08d57;--rose:#cd7884;--pink:#f9e4e8;--sel:#fdeef1;--green:#06c755}
+:root{--bg:#fbf3f2;--card:#fffdfb;--ink:#5c3e3a;--sub:#8a706b;--line:#ead6cc;--gold:#b08d57;--rose:#cd7884;--pink:#f9e4e8;--sel:#fdeef1;--green:#06c755;--off:#cfc3bf;--sun:#c8606f;--sat:#6f8fb8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .hero{position:relative;height:200px;background:url(hero.jpg) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(251,243,242,0) 40%,var(--bg))}
 .wrap{max-width:480px;margin:-70px auto 0;position:relative;padding:0 max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:18px}
@@ -23,7 +24,7 @@ h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:19px;mar
 h2 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;display:grid;place-items:center}
 h3{font-size:13px;color:var(--gold);margin:6px 0 0;letter-spacing:.14em;font-weight:700}
 .menu{display:flex;flex-direction:column;gap:8px}
-.item{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.item{appearance:none;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;cursor:pointer}
 .item .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;font-size:14px}
 .item .tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .item .nm{font-weight:700;font-size:15.5px}
@@ -32,12 +33,42 @@ h3{font-size:13px;color:var(--gold);margin:6px 0 0;letter-spacing:.14em;font-wei
 .item[aria-pressed="true"]{background:var(--sel);border-color:var(--rose)}
 .item[aria-pressed="true"] .ck{background:var(--rose);border-color:var(--rose);color:#fff}
 .tag{display:inline-block;background:var(--pink);color:var(--rose);font-size:11px;font-weight:700;border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row label{flex:none;width:4.6em;font-weight:700;font-size:14px}
-input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
-input[type=date]{flex:1 1 150px}
-select{flex:1 1 130px}
-textarea{width:100%;min-height:70px;resize:vertical}
+/* 第1・第2希望の切りかえ */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{appearance:none;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.35;cursor:pointer}
+.seg button b{font-size:15px}
+.seg button small{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.seg button[aria-selected="true"]{background:var(--sel);border-color:var(--rose);box-shadow:0 0 0 1px var(--rose) inset}
+.seg button[aria-selected="true"] b{color:var(--rose)}
+.seg button.set small{color:var(--ink);font-weight:700}
+/* カレンダー */
+.cal{border:1.5px solid var(--line);border-radius:16px;padding:10px 8px 8px;background:#fff}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.calhead span{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;font-size:17px;letter-spacing:.06em}
+.calhead button{appearance:none;background:var(--pink);border:0;border-radius:50%;width:36px;height:36px;font-size:20px;color:var(--rose);cursor:pointer;line-height:1}
+.calhead button:disabled{background:transparent;color:var(--off);cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow span{font-size:12px;font-weight:700;color:var(--sub)}
+.dow span:first-child{color:var(--sun)}.dow span:last-child{color:var(--sat)}
+.day{appearance:none;background:transparent;border:0;border-radius:12px;aspect-ratio:1;min-height:38px;font-size:15.5px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;position:relative;display:grid;place-items:center}
+.day.sun{color:var(--sun)}.day.sat{color:var(--sat)}
+.day:disabled{color:var(--off);cursor:default}
+.day.today::after{content:"今日";position:absolute;bottom:1px;left:0;right:0;font-size:9px;color:var(--gold);font-weight:700}
+.day.p1{background:var(--rose);color:#fff}
+.day.p2{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--gold) inset}
+.day.p1.p2{box-shadow:0 0 0 2px var(--gold) inset}
+.day .no{position:absolute;top:1px;right:4px;font-size:9px;font-weight:700}
+/* 時間 */
+.times{display:flex;flex-direction:column;gap:8px}
+.times .lbl{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chip{appearance:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 0;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.chip:disabled{color:var(--off);border-style:dashed;cursor:default;text-decoration:line-through}
+.chip.any{grid-column:1/-1;font-size:14px}
+.wait{margin:0;text-align:center;color:var(--sub);font-size:14px;background:var(--sel);border-radius:12px;padding:12px}
+.clear{appearance:none;align-self:flex-end;background:transparent;border:0;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-height:70px;resize:vertical}
 .hint{margin:0;font-size:13px;color:var(--sub)}
 .preview{background:#fff8f3;border:1.5px dashed var(--gold);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:14.5px;line-height:1.75}
 .send{display:block;text-align:center;text-decoration:none;background:var(--green);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:15px 16px;letter-spacing:.06em}
@@ -62,10 +93,19 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
   </section>
 
   <section>
-    <h2><b>2</b>ご希望の日にち</h2>
-    <div class="row"><label for="d1">第1希望</label><input type="date" id="d1"><select id="t1" aria-label="第1希望の時間帯"></select></div>
-    <div class="row"><label for="d2">第2希望</label><input type="date" id="d2"><select id="t2" aria-label="第2希望の時間帯"></select></div>
-    <p class="hint">営業時間：10:00〜16:00／20:00〜22:00<br>空き状況を見て、LINEでお返事します。</p>
+    <h2><b>2</b>ご希望の日にちと時間</h2>
+    <div class="seg" role="tablist" aria-label="希望の順番">
+      <button type="button" role="tab" data-p="0" aria-selected="true"><b>第1希望</b><small id="s0">未選択</small></button>
+      <button type="button" role="tab" data-p="1" aria-selected="false"><b>第2希望</b><small id="s1">なくても大丈夫</small></button>
+    </div>
+    <div class="cal">
+      <div class="calhead"><button type="button" id="prev" aria-label="前の月">‹</button><span id="ym"></span><button type="button" id="next" aria-label="次の月">›</button></div>
+      <div class="grid dow" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+      <div class="grid" id="days"></div>
+    </div>
+    <div class="times" id="times"></div>
+    <button type="button" class="clear" id="clear" hidden>この希望を消す</button>
+    <p class="hint">営業時間：10:00〜16:00／20:00〜22:00<br>施術が営業時間内に終わる時間だけ選べます（30分ごと）。<br>空き状況を見て、LINEでお返事します。</p>
   </section>
 
   <section>
@@ -88,57 +128,148 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
 </div>
 <script>
 var LINE_ID = "%40588hzyxo";
+// min＝お時間の目安（分）。この長さが営業時間内に収まる開始時間だけ選べる
 var MENU = [
-  {g:"初回限定", items:[{k:"trial", nm:"お試しセット", tag:"初回限定", tm:"ホワイトラボ1箇所＋インセルダムエステ・約2時間", pr:"11,000円"}]},
+  {g:"初回限定", items:[{k:"trial", nm:"お試しセット", tag:"初回限定", tm:"ホワイトラボ1箇所＋インセルダムエステ・約2時間", pr:"11,000円", min:120}]},
   {g:"シミケア（WHITE LAB）", items:[
-    {k:"wl1", nm:"シミケア 1箇所", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"11,000円"},
-    {k:"wl15", nm:"シミケア 取り放題15分", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"33,000円"},
-    {k:"wl30", nm:"シミケア 取り放題30分", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"49,500円"}]},
+    {k:"wl1", nm:"シミケア 1箇所", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"11,000円", min:120},
+    {k:"wl15", nm:"シミケア 取り放題15分", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"33,000円", min:120},
+    {k:"wl30", nm:"シミケア 取り放題30分", tag:"モニター", tm:"約2時間（初回はご説明があります）", pr:"49,500円", min:120}]},
   {g:"フェイシャル", items:[
-    {k:"icd", nm:"インセルダムエステ", tm:"約1時間30分", pr:"6,000円"},
-    {k:"korea", nm:"韓国美肌スペシャルエステ", tm:"約1時間", pr:"12,000円"}]},
+    {k:"icd", nm:"インセルダムエステ", tm:"約1時間30分", pr:"6,000円", min:90},
+    {k:"korea", nm:"韓国美肌スペシャルエステ", tm:"約1時間", pr:"12,000円", min:60}]},
   {g:"まつ毛", items:[
-    {k:"perm", nm:"まつ毛パーマ", tm:"約50分", pr:"6,000円"},
-    {k:"ext", nm:"まつ毛エクステ（付け放題）", tm:"約1時間", pr:"8,800円"}]},
-  {g:"そのほか", items:[{k:"talk", nm:"まずは相談だけしたい", tm:"", pr:""}]}
+    {k:"perm", nm:"まつ毛パーマ", tm:"約50分", pr:"6,000円", min:50},
+    {k:"ext", nm:"まつ毛エクステ（付け放題）", tm:"約1時間", pr:"8,800円", min:60}]},
+  {g:"そのほか", items:[{k:"talk", nm:"まずは相談だけしたい", tm:"", pr:"", min:30}]}
 ];
-var TIMES = ["時間はいつでも","午前（10〜12時）","午後（12〜16時）","夜（20〜22時）"];
-var menuEl = document.getElementById("menu");
-function picked(){ return Array.prototype.map.call(menuEl.querySelectorAll('.item[aria-pressed="true"]'), function(x){ return x.dataset.nm; }); }
+var HOURS = [{lbl:"昼　10:00〜16:00", from:600, to:960}, {lbl:"夜　20:00〜22:00", from:1200, to:1320}];
+var STEP = 30, AHEAD_MONTHS = 3, WD = "日月火水木金土";
+
+var $ = function(id){ return document.getElementById(id); };
+var menuEl = $("menu");
+var pref = [{d:null, t:null}, {d:null, t:null}];  // d="2026-12-03"／t=分（-1＝おまかせ）
+var active = 0;
+var now = new Date();
+var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+var view = new Date(today.getFullYear(), today.getMonth(), 1);
+var last = new Date(today.getFullYear(), today.getMonth() + AHEAD_MONTHS + 1, 0);
+
+function pad(x){ return (x < 10 ? "0" : "") + x; }
+function key(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function hm(m){ return Math.floor(m/60) + ":" + pad(m%60); }
+function parse(k){ var p = k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function label(p){
+  if(!p.d) return "";
+  var d = parse(p.d);
+  return (d.getMonth()+1) + "/" + d.getDate() + "(" + WD.charAt(d.getDay()) + ")" + (p.t === null || p.t < 0 ? " 時間はおまかせ" : " " + hm(p.t) + "〜");
+}
+
+// ── メニュー ──
+function pickedItems(){ return Array.prototype.filter.call(menuEl.querySelectorAll(".item"), function(b){ return b.getAttribute("aria-pressed") === "true"; }); }
+function duration(){ var s = 0; pickedItems().forEach(function(b){ s += +b.dataset.min; }); return s || STEP; }
 MENU.forEach(function(grp){
   var h = document.createElement("h3"); h.textContent = grp.g; menuEl.appendChild(h);
   grp.items.forEach(function(it){
-    var b = document.createElement("button"); b.type = "button"; b.className = "item"; b.setAttribute("aria-pressed","false"); b.dataset.nm = it.nm; b.dataset.k = it.k;
+    var b = document.createElement("button"); b.type = "button"; b.className = "item"; b.setAttribute("aria-pressed","false");
+    b.dataset.nm = it.nm; b.dataset.k = it.k; b.dataset.min = it.min;
     b.innerHTML = '<span class="ck">✓</span><span class="tx"><span class="nm"></span><span class="tm"></span></span><span class="pr"></span>';
     var nm = b.querySelector(".nm"); nm.textContent = it.nm;
     if(it.tag){ var t = document.createElement("span"); t.className = "tag"; t.textContent = it.tag; nm.appendChild(t); }
     b.querySelector(".tm").textContent = it.tm; b.querySelector(".pr").textContent = it.pr;
-    b.addEventListener("click", function(){ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); update(); });
+    b.addEventListener("click", function(){ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); refit(); render(); });
     menuEl.appendChild(b);
   });
 });
-["t1","t2"].forEach(function(id){ var s = document.getElementById(id); TIMES.forEach(function(t){ var o = document.createElement("option"); o.textContent = t; s.appendChild(o); }); });
-var d1 = document.getElementById("d1"), d2 = document.getElementById("d2"), t1 = document.getElementById("t1"), t2 = document.getElementById("t2"), memo = document.getElementById("memo");
-(function(){ var n = new Date(), p = function(x){ return (x<10?"0":"")+x; }; var s = n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate()); d1.min = s; d2.min = s; })();
-function fmt(v, t){ if(!v) return ""; var p = v.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]); return (+p[1])+"/"+(+p[2])+"("+"日月火水木金土".charAt(d.getDay())+")"+(t && t !== TIMES[0] ? " "+t : " 時間はいつでも"); }
+
+// ── 時間が選べるか（営業時間内に終わる・今日は過ぎた時間を外す） ──
+function okTime(dk, m){
+  var dur = duration(), fits = HOURS.some(function(h){ return m >= h.from && m + dur <= h.to; });
+  if(!fits) return false;
+  if(dk === key(today)){ var n = now.getHours()*60 + now.getMinutes(); if(m <= n + 30) return false; }
+  return true;
+}
+// メニューを変えて合わなくなった時間は外す
+var notice = "";
+function refit(){ notice = ""; pref.forEach(function(p, i){ if(p.d && p.t !== null && p.t >= 0 && !okTime(p.d, p.t)){ p.t = null; notice = "メニューに合わせて、第" + (i+1) + "希望の時間を選び直してください"; } }); }
+
+// ── 描画 ──
+function render(){
+  // 第1・第2希望のボタン
+  [0,1].forEach(function(i){
+    var b = document.querySelector('.seg button[data-p="'+i+'"]');
+    b.setAttribute("aria-selected", i === active ? "true" : "false");
+    b.classList.toggle("set", !!pref[i].d);
+    $("s"+i).textContent = !pref[i].d ? (i === 0 ? "未選択" : "なくても大丈夫") : pref[i].t === null ? label(pref[i]).split(" ")[0] + " 時間▸" : label(pref[i]).replace(" 時間はおまかせ", " おまかせ");
+  });
+  // カレンダー
+  $("ym").textContent = view.getFullYear() + "年" + (view.getMonth()+1) + "月";
+  $("prev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+  $("next").disabled = new Date(view.getFullYear(), view.getMonth()+1, 1) > last;
+  var days = $("days"); days.innerHTML = "";
+  var first = view.getDay(), n = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+  for(var i = 0; i < first; i++) days.appendChild(document.createElement("span"));
+  for(var d = 1; d <= n; d++){
+    var dt = new Date(view.getFullYear(), view.getMonth(), d), k = key(dt), b = document.createElement("button");
+    b.type = "button"; b.className = "day"; b.textContent = d; b.dataset.k = k;
+    if(dt.getDay() === 0) b.classList.add("sun"); if(dt.getDay() === 6) b.classList.add("sat");
+    if(k === key(today)) b.classList.add("today");
+    var open = HOURS.some(function(h){ for(var m = h.from; m < h.to; m += STEP) if(okTime(k, m)) return true; return false; });
+    b.disabled = dt < today || dt > last || !open;
+    b.setAttribute("aria-label", (dt.getMonth()+1) + "月" + d + "日" + (b.disabled ? "（選べません）" : ""));
+    [0,1].forEach(function(p){ if(pref[p].d === k){ b.classList.add("p"+(p+1)); var s = document.createElement("span"); s.className = "no"; s.textContent = p+1; b.appendChild(s); } });
+    b.addEventListener("click", function(){ var p = pref[active]; p.d = this.dataset.k; if(p.t !== null && p.t >= 0 && !okTime(p.d, p.t)) p.t = null; render(); });
+    days.appendChild(b);
+  }
+  // 時間
+  var tw = $("times"), p = pref[active]; tw.innerHTML = "";
+  if(notice){ var nt = document.createElement("p"); nt.className = "wait"; nt.style.color = "var(--rose)"; nt.style.fontWeight = "700"; nt.textContent = notice; tw.appendChild(nt); }
+  if(!p.d){ var w = document.createElement("p"); w.className = "wait"; w.textContent = "先に日にちを選んでください📅"; tw.appendChild(w); }
+  else {
+    var top = document.createElement("div"); top.className = "lbl"; top.textContent = "時間（" + label({d:p.d, t:-1}).split(" ")[0] + "）"; tw.appendChild(top);
+    HOURS.forEach(function(h){
+      var l = document.createElement("div"); l.className = "lbl"; l.textContent = h.lbl; l.style.color = "var(--sub)"; l.style.fontWeight = "500"; tw.appendChild(l);
+      var c = document.createElement("div"); c.className = "chips";
+      for(var m = h.from; m < h.to; m += STEP){
+        var ch = document.createElement("button"); ch.type = "button"; ch.className = "chip"; ch.textContent = hm(m); ch.dataset.m = m;
+        ch.disabled = !okTime(p.d, m); ch.setAttribute("aria-pressed", p.t === m ? "true" : "false");
+        ch.addEventListener("click", function(){ pref[active].t = +this.dataset.m; notice = ""; render(); });
+        c.appendChild(ch);
+      }
+      tw.appendChild(c);
+    });
+    var any = document.createElement("div"); any.className = "chips";
+    var a = document.createElement("button"); a.type = "button"; a.className = "chip any"; a.textContent = "時間はおまかせ（いつでも大丈夫）";
+    a.setAttribute("aria-pressed", p.t === -1 ? "true" : "false");
+    a.addEventListener("click", function(){ pref[active].t = -1; notice = ""; render(); });
+    any.appendChild(a); tw.appendChild(any);
+  }
+  $("clear").hidden = !p.d;
+  update();
+}
+
 function text(){
-  var m = picked(), L = ["【ご予約の希望】", "メニュー："+(m.length ? m.join("／") : "")];
-  var a = fmt(d1.value, t1.value), b = fmt(d2.value, t2.value);
-  L.push("第1希望："+a); L.push("第2希望："+b);
-  var c = memo.value.trim(); L.push("ひとこと："+c);
+  var m = pickedItems().map(function(b){ return b.dataset.nm; });
+  var L = ["【ご予約の希望】", "メニュー：" + m.join("／"), "第1希望：" + label(pref[0]), "第2希望：" + label(pref[1]), "ひとこと：" + $("memo").value.trim()];
   return L.join("\n");
 }
 function update(){
-  var t = text(); document.getElementById("preview").textContent = t;
-  var ok = picked().length > 0, a = document.getElementById("send");
+  var t = text(); $("preview").textContent = t;
+  var ok = pickedItems().length > 0, a = $("send");
   a.setAttribute("aria-disabled", ok ? "false" : "true");
-  a.href = ok ? "https://line.me/R/oaMessage/"+LINE_ID+"/?"+encodeURIComponent(t) : "#";
+  a.href = ok ? "https://line.me/R/oaMessage/" + LINE_ID + "/?" + encodeURIComponent(t) : "#";
 }
-[d1,d2,t1,t2,memo].forEach(function(el){ el.addEventListener("input", update); el.addEventListener("change", update); });
+
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ b.addEventListener("click", function(){ active = +b.dataset.p; var p = pref[active]; if(p.d){ var d = parse(p.d); view = new Date(d.getFullYear(), d.getMonth(), 1); } render(); }); });
+$("prev").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth()-1, 1); render(); });
+$("next").addEventListener("click", function(){ view = new Date(view.getFullYear(), view.getMonth()+1, 1); render(); });
+$("clear").addEventListener("click", function(){ pref[active] = {d:null, t:null}; render(); });
+$("memo").addEventListener("input", update);
+
 // ?m=perm のように来たら、そのメニューを最初から選ぶ
 var q = (location.search.match(/[?&]m=([a-z0-9]+)/) || [])[1];
-if(q){ var b = menuEl.querySelector('.item[data-k="'+q+'"]'); if(b) b.setAttribute("aria-pressed","true"); }
-update();
+if(q){ var qb = menuEl.querySelector('.item[data-k="'+q+'"]'); if(qb) qb.setAttribute("aria-pressed","true"); }
+render();
 </script>
 </body>
 </html>
