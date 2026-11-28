@@ -10,6 +10,7 @@
 <style>
 :root{--bg:#fbf3f2;--card:#fffdfb;--ink:#5c3e3a;--sub:#8a706b;--line:#ead6cc;--gold:#b08d57;--rose:#cd7884;--pink:#f9e4e8;--green:#06c755}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
 .hero{position:relative;height:180px;background:url(hero.jpg) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(251,243,242,0) 40%,var(--bg))}
@@ -45,6 +46,9 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
 .shop-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--green);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;display:grid;place-items:center}
 .shop-tags{display:flex;flex-wrap:wrap;gap:6px}
 .shop-tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.shop-how{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14.5px}
+.shop-how>span{display:flex;gap:10px;align-items:center}
+.shop-how b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font-size:14px;display:grid;place-items:center}
 .shop-btn{display:block;text-align:center;background:#fff;border:1.5px solid var(--green);color:#05a648;font-weight:700;font-size:15.5px;border-radius:999px;padding:10px 12px}
 </style>
 </head>
@@ -57,7 +61,7 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
     <p class="lead">気になるメニューの「予約する」から<br>日にちを選んでLINEで送れます</p>
   </header>
   <a class="cta" href="./">📅 かんたん予約（カレンダー）</a>
-  <a class="toshop" href="https://page.line.me/588hzyxo">サロンのことは <u>HANARIAのLINEページ</u> へ ▸</a>
+  <a class="toshop" id="toshop" href="https://page.line.me/588hzyxo">サロンのことは <u>HANARIAのLINEページ</u> へ ▸</a>
   <div id="list" style="display:contents"></div>
 
   <div class="info">
@@ -71,10 +75,11 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
   <p class="nt" style="text-align:center">※シミケアは美容施術であり、医療行為ではありません<br>※経過や変化の感じ方には個人差があります</p>
   <a class="cta" href="./">📅 かんたん予約（カレンダー）</a>
 
-  <a class="shop" href="https://page.line.me/588hzyxo">
+  <a class="shop" id="shop" href="https://page.line.me/588hzyxo">
     <span class="shop-head"><span class="shop-ic" aria-hidden="true">LINE</span><span><small>もっと知りたい方へ</small><b>HANARIAのLINEページ</b></span></span>
     <span class="shop-tags"><span>📷 サロンのこと</span><span>💐 オーナーより</span><span>🌿 施術後の過ごし方</span><span>🧴 取り扱い化粧品</span><span>❓ よくある質問</span></span>
     <span class="shop-btn">お店のLINEページを見る ▶︎</span>
+    <span class="shop-how" hidden><span><b>1</b>左上の「∨」か右上の「×」でトークに戻る</span><span><b>2</b>トークのいちばん上の「HANARIA」を押す</span></span>
   </a>
 
   <footer>
@@ -97,6 +102,12 @@ var LIST = [
     {k:"perm", nm:"まつ毛パーマ", pr:"6,000円", tm:"約50分", ds:""},
     {k:"ext", nm:"まつ毛エクステ（付け放題）", pr:"8,800円", tm:"約1時間", ds:"付け放題です。"}]}
 ];
+// LINEの中で開いた時：友だちの人はお店のページのリンクでトークに戻されるため、行き方の案内に切りかえる
+if(/ Line\//i.test(navigator.userAgent) || location.hash === "#inline"){
+  document.getElementById("toshop").hidden = true;
+  var sh = document.getElementById("shop"); sh.removeAttribute("href"); sh.style.cursor = "default";
+  sh.querySelector(".shop-btn").hidden = true; sh.querySelector(".shop-how").hidden = false;
+}
 var list = document.getElementById("list");
 function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; return e; }
 LIST.forEach(function(g){
