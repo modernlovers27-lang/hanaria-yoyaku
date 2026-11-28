@@ -45,12 +45,14 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
   <header>
     <img src="logo.png" alt="salon HANARIA">
     <h1>メニュー・料金</h1>
-    <p class="lead">気になるメニューの「予約する」から<br>日にちを選んでLINEで送れます</p>
+    <p class="lead">気になるメニューの「予約する」から<br>日にちを選んでLINEで送れます<br><small>料金はすべて税込です</small></p>
   </header>
   <a class="cta" href="./">📅 かんたん予約（カレンダー）</a>
   <div id="list" style="display:contents"></div>
 
   <div class="info">
+    <b>料金</b>
+    <span>表示している料金は、すべて税込です。</span>
     <b>お支払い</b>
     <span>施術は現金でお願いしています。<br>インセルダム化粧品のご購入はクレジットカードのみです。</span>
     <b>営業時間</b>
@@ -70,7 +72,7 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
 <script>
 var LIST = [
   {g:"初回限定", items:[
-    {k:"trial", nm:"お試しセット", tag:"初回限定", pr:"11,000円", was:"17,000円", tm:"約2時間（初回はご説明があります）", ds:"ホワイトラボ（シミケア）1箇所＋インセルダムエステのセットです。"}]},
+    {k:"trial", nm:"お試しセット", tag:"初回限定", pr:"11,000円", was:"17,000円", tm:"約2時間（初回はご説明があります）", ds:"はじめてホワイトラボを受ける方限定の、ホワイトラボ（シミケア）1箇所＋インセルダムエステのセットです。"}]},
   {g:"シミケア（WHITE LAB）", items:[
     {k:"wl1", nm:"シミケア 1箇所", tag:"モニター料金", pr:"11,000円", was:"17,000円", tm:"約2時間（初回はご説明があります）", ds:"レーザーを使わない、剥がすシミケアです。", nt:"※アフタークリーム・美容液は別途"},
     {k:"wl15", nm:"シミケア 取り放題15分", tag:"モニター料金", pr:"33,000円", was:"51,000円", tm:"約2時間（初回はご説明があります）", ds:"15分の間、気になるシミをいくつでも。", nt:"※アフタークリーム・美容液は別途"},
