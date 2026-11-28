@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HANARIA メニュー・料金</title>
+<meta name="description" content="山口・下関の自宅サロンHANARIAのメニューと料金。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbf3f2;--card:#fffdfb;--ink:#5c3e3a;--sub:#8a706b;--line:#ead6cc;--gold:#b08d57;--rose:#cd7884;--pink:#f9e4e8;--green:#06c755}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+.hero{position:relative;height:180px;background:url(hero.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(251,243,242,0) 40%,var(--bg))}
+.wrap{max-width:480px;margin:-70px auto 0;position:relative;padding:0 max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:16px}
+header{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:18px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+header img{width:200px;height:auto}
+h1{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:24px;margin:2px 0 0;letter-spacing:.1em}
+.lead{margin:0;color:var(--sub);font-size:14px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--green);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:13px 16px;letter-spacing:.04em}
+h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:19px;margin:10px 0 -4px;color:var(--ink);display:flex;align-items:center;gap:10px}
+h2::before,h2::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top img{flex:none;width:108px;height:108px;border-radius:16px;object-fit:cover}
+.top .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nm{font-weight:700;font-size:16.5px;line-height:1.45}
+.tag{display:inline-block;background:var(--pink);color:var(--rose);font-size:11.5px;font-weight:700;border-radius:999px;padding:0 9px;display:table;margin:0 0 3px}
+.pr{font-size:22px;font-weight:700;color:var(--rose);font-variant-numeric:tabular-nums;line-height:1.3}
+.pr small{font-size:13px;color:var(--sub);font-weight:500;margin-left:6px;text-decoration:line-through}
+.tm{font-size:13.5px;color:var(--sub)}
+.ds{margin:0;font-size:14.5px}
+.nt{margin:0;font-size:12.5px;color:var(--sub)}
+.go{display:block;text-align:center;text-decoration:none;border:1.5px solid var(--rose);color:var(--rose);background:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:9px 12px}
+.info{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.info b{color:var(--gold);font-size:13px;letter-spacing:.12em}
+footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+</style>
+</head>
+<body>
+<div class="hero" role="img" aria-label="HANARIAのサロン"></div>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="salon HANARIA">
+    <h1>メニュー・料金</h1>
+    <p class="lead">気になるメニューの「予約する」から<br>日にちを選んでLINEで送れます</p>
+  </header>
+  <a class="cta" href="./">📅 かんたん予約（カレンダー）</a>
+  <div id="list" style="display:contents"></div>
+
+  <div class="info">
+    <b>お支払い</b>
+    <span>施術は現金でお願いしています。<br>インセルダム化粧品のご購入はクレジットカードのみです。</span>
+    <b>営業時間</b>
+    <span>10:00〜16:00／20:00〜22:00（完全ご予約制）</span>
+    <b>モニター料金とは</b>
+    <span>施術前後のお写真を撮らせていただき、SNS等で使わせていただく場合があるお客様向けの料金です。お顔やお名前など、個人が特定されないよう配慮して掲載します。</span>
+  </div>
+  <p class="nt" style="text-align:center">※シミケアは美容施術であり、医療行為ではありません<br>※経過や変化の感じ方には個人差があります</p>
+  <a class="cta" href="./">📅 かんたん予約（カレンダー）</a>
+
+  <footer>
+    <span>📍山口・下関／自宅サロン HANARIA</span>
+    <span>※詳しい場所は、ご予約が決まった方にお伝えしています</span>
+  </footer>
+</div>
+<script>
+var LIST = [
+  {g:"初回限定", items:[
+    {k:"trial", nm:"お試しセット", tag:"初回限定", pr:"11,000円", was:"17,000円", tm:"約2時間（初回はご説明があります）", ds:"ホワイトラボ（シミケア）1箇所＋インセルダムエステのセットです。"}]},
+  {g:"シミケア（WHITE LAB）", items:[
+    {k:"wl1", nm:"シミケア 1箇所", tag:"モニター料金", pr:"11,000円", was:"17,000円", tm:"約2時間（初回はご説明があります）", ds:"レーザーを使わない、剥がすシミケアです。", nt:"※アフタークリーム・美容液は別途"},
+    {k:"wl15", nm:"シミケア 取り放題15分", tag:"モニター料金", pr:"33,000円", was:"51,000円", tm:"約2時間（初回はご説明があります）", ds:"15分の間、気になるシミをいくつでも。", nt:"※アフタークリーム・美容液は別途"},
+    {k:"wl30", nm:"シミケア 取り放題30分", tag:"モニター料金", pr:"49,500円", was:"76,500円", tm:"約2時間（初回はご説明があります）", ds:"30分の間、気になるシミをいくつでも。", nt:"※アフタークリーム・美容液は別途"}]},
+  {g:"フェイシャル", items:[
+    {k:"icd", nm:"インセルダムエステ", pr:"6,000円", tm:"約1時間30分", ds:"韓国発のスキンケア「インセルダム」を使ったフェイシャルエステです。"},
+    {k:"korea", nm:"韓国美肌スペシャルエステ", pr:"12,000円", tm:"約1時間", ds:"泡洗顔 → ジェルピーリング（痛みなし）→ フェイシャルマッサージ → パック → 保湿マスク"}]},
+  {g:"まつ毛", items:[
+    {k:"perm", nm:"まつ毛パーマ", pr:"6,000円", tm:"約50分", ds:""},
+    {k:"ext", nm:"まつ毛エクステ（付け放題）", pr:"8,800円", tm:"約1時間", ds:"付け放題です。"}]}
+];
+var list = document.getElementById("list");
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; return e; }
+LIST.forEach(function(g){
+  list.appendChild(el("h2", "", g.g));
+  g.items.forEach(function(it){
+    var c = el("div", "card"), top = el("div", "top"), img = document.createElement("img"), tx = el("div", "tx");
+    img.src = "img/" + it.k + ".jpg"; img.alt = it.nm; img.loading = "lazy"; img.width = 108; img.height = 108;
+    var nm = el("div", "nm"); if(it.tag) nm.appendChild(el("span", "tag", it.tag)); nm.appendChild(document.createTextNode(it.nm));
+    var pr = el("div", "pr", it.pr); if(it.was){ var s = el("small", "", "通常 " + it.was); pr.appendChild(s); }
+    tx.appendChild(nm); tx.appendChild(pr); tx.appendChild(el("div", "tm", "お時間：" + it.tm));
+    top.appendChild(img); top.appendChild(tx); c.appendChild(top);
+    if(it.ds) c.appendChild(el("p", "ds", it.ds));
+    if(it.nt) c.appendChild(el("p", "nt", it.nt));
+    var a = el("a", "go", "このメニューで予約する ▶"); a.href = "./?m=" + it.k; c.appendChild(a);
+    list.appendChild(c);
+  });
+});
+</script>
+</body>
+</html>
