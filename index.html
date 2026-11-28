@@ -66,6 +66,8 @@ h3{font-size:13px;color:var(--gold);margin:6px 0 0;letter-spacing:.14em;font-wei
 .chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
 .chip:disabled{color:var(--off);border-style:dashed;cursor:default;text-decoration:line-through}
 .chip.any{grid-column:1/-1;font-size:14px}
+.chips.src{grid-template-columns:repeat(2,1fr)}
+.chips.src .chip{font-size:14px;padding:9px 0}
 .wait{margin:0;text-align:center;color:var(--sub);font-size:14px;background:var(--sel);border-radius:12px;padding:12px}
 .clear{appearance:none;align-self:flex-end;background:transparent;border:0;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
 textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;width:100%;min-height:70px;resize:vertical}
@@ -109,12 +111,17 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;display:flex;flex-dir
   </section>
 
   <section>
-    <h2><b>3</b>ひとこと（なくても大丈夫）</h2>
+    <h2><b>3</b>HANARIAを知ったきっかけ（なくても大丈夫）</h2>
+    <div class="chips src" id="src"></div>
+  </section>
+
+  <section>
+    <h2><b>4</b>ひとこと（なくても大丈夫）</h2>
     <textarea id="memo" placeholder="例：はじめてです／気になっているところ など"></textarea>
   </section>
 
   <section>
-    <h2><b>4</b>LINEで送る</h2>
+    <h2><b>5</b>LINEで送る</h2>
     <p class="hint">下の文がHANARIAのトークに入ります。そのまま送信してください。</p>
     <div class="preview" id="preview"></div>
     <a class="send" id="send" aria-disabled="true" href="#">LINEで送る</a>
@@ -248,9 +255,23 @@ function render(){
   update();
 }
 
+// ── 知ったきっかけ（1つだけ・もう一度押すと外れる） ──
+var SRC = ["ご紹介", "Instagram", "サロンのQR・チラシ", "いつも通っています", "その他"], src = "";
+SRC.forEach(function(nm){
+  var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("aria-pressed","false");
+  b.addEventListener("click", function(){
+    src = (src === nm) ? "" : nm;
+    Array.prototype.forEach.call($("src").children, function(c){ c.setAttribute("aria-pressed", c.textContent === src ? "true" : "false"); });
+    update();
+  });
+  $("src").appendChild(b);
+});
+
 function text(){
   var m = pickedItems().map(function(b){ return b.dataset.nm; });
-  var L = ["【ご予約の希望】", "メニュー：" + m.join("／"), "第1希望：" + label(pref[0]), "第2希望：" + label(pref[1]), "ひとこと：" + $("memo").value.trim()];
+  var L = ["【ご予約の希望】", "メニュー：" + m.join("／"), "第1希望：" + label(pref[0]), "第2希望：" + label(pref[1])];
+  if(src) L.push("きっかけ：" + src);
+  L.push("ひとこと：" + $("memo").value.trim());
   return L.join("\n");
 }
 function update(){
