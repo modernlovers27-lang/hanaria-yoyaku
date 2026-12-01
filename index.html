@@ -167,9 +167,6 @@ var MENU = [
   {g:"フェイシャル", items:[
     {k:"icd", nm:"インセルダムエステ", tm:"約1時間30分", pr:"6,000円", min:90},
     {k:"korea", nm:"韓国美肌スペシャルエステ", tm:"約1時間", pr:"12,000円", min:60}]},
-  {g:"まつ毛", items:[
-    {k:"perm", nm:"まつ毛パーマ", tm:"約50分", pr:"6,000円", min:50},
-    {k:"ext", nm:"まつ毛エクステ（付け放題）", tm:"約1時間", pr:"8,800円", min:60}]},
   {g:"そのほか", items:[{k:"talk", nm:"まずは相談だけしたい", tm:"", pr:"", min:30}]}
 ];
 var HOURS = [{lbl:"昼　10:00〜16:00", from:600, to:960}, {lbl:"夜　20:00〜22:00", from:1200, to:1320}];
@@ -319,7 +316,7 @@ $("next").addEventListener("click", function(){ view = new Date(view.getFullYear
 $("clear").addEventListener("click", function(){ pref[active] = {d:null, t:null}; render(); });
 $("memo").addEventListener("input", update);
 
-// ?m=perm のように来たら、そのメニューを最初から選ぶ
+// ?m=wl1 のように来たら、そのメニューを最初から選ぶ
 var q = (location.search.match(/[?&]m=([a-z0-9]+)/) || [])[1];
 if(q){ var qb = menuEl.querySelector('.item[data-k="'+q+'"]'); if(qb) qb.setAttribute("aria-pressed","true"); }
 render();
